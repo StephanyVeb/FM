@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feiticeiros &amp; Maldições — Ficha de Personagem</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Google Fonts: display + body pairing -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════
+       SIDEBAR — navegação lateral com as abas
+  ═══════════════════════════════════════════════ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-symbol">呪</div>
+      <div class="sidebar-title">
+        <span class="title-top">Feiticeiros</span>
+        <span class="title-amp">&amp;</span>
+        <span class="title-bot">Maldições</span>
+      </div>
+    </div>
+
+    <!-- Foto do personagem na sidebar -->
+    <div class="sidebar-portrait">
+      <label class="portrait-label" for="portrait-upload" title="Clique para carregar foto">
+        <img id="portrait-preview" src="" alt="" style="display:none;" />
+        <div class="portrait-placeholder" id="portrait-placeholder">
+          <span class="portrait-icon">⛧</span>
+          <span class="portrait-hint">Foto do Personagem</span>
+        </div>
+        <div class="portrait-overlay">Trocar</div>
+      </label>
+      <input type="file" id="portrait-upload" accept="image/*" style="display:none;" />
+    </div>
+
+    <!-- Nome resumido na sidebar -->
+    <div class="sidebar-name-display" id="sidebar-name">— sem nome —</div>
+    <div class="sidebar-level-display" id="sidebar-level">Nível 1 · Grau IV</div>
+
+    <!-- Menu de abas -->
+    <nav class="sidebar-nav">
+      <button class="nav-btn active" data-tab="geral">
+        <span class="nav-icon">◈</span>
+        <span>Informações Gerais</span>
+      </button>
+      <button class="nav-btn" data-tab="atributos">
+        <span class="nav-icon">⬡</span>
+        <span>Atributos</span>
+      </button>
+      <button class="nav-btn" data-tab="origem">
+        <span class="nav-icon">⚜</span>
+        <span>Origem</span>
+      </button>
+      <button class="nav-btn" data-tab="especializacao">
+        <span class="nav-icon">✦</span>
+        <span>Especialização</span>
+      </button>
+      <button class="nav-btn" data-tab="tecnicas">
+        <span class="nav-icon">◉</span>
+        <span>Técnicas e Feitiços</span>
+      </button>
+      <button class="nav-btn" data-tab="combate">
+        <span class="nav-icon">⚔</span>
+        <span>Combate</span>
+      </button>
+      <button class="nav-btn" data-tab="inventario">
+        <span class="nav-icon">⬖</span>
+        <span>Inventário</span>
+      </button>
+      <button class="nav-btn" data-tab="anotacoes">
+        <span class="nav-icon">✎</span>
+        <span>Anotações</span>
+      </button>
+      <button class="nav-btn" data-tab="status">
+        <span class="nav-icon">◎</span>
+        <span>Status</span>
+      </button>
+    </nav>
+
+    <!-- Ações de salvamento -->
+    <div class="sidebar-actions">
+      <button class="btn-action" id="btn-save" title="Salvar manualmente">
+        <span>💾</span> Salvar
+      </button>
+      <button class="btn-action" id="btn-export" title="Exportar JSON">
+        <span>⬇</span> Exportar
+      </button>
+      <button class="btn-action btn-danger" id="btn-reset" title="Resetar ficha">
+        <span>✕</span> Resetar
+      </button>
+    </div>
+
+    <!-- Indicador de auto-save -->
+    <div class="save-indicator" id="save-indicator">⚡ Auto-salvo</div>
+  </aside>
+
+  <!-- ═══════════════════════════════════════════════
+       CONTEÚDO PRINCIPAL — área das abas
+  ═══════════════════════════════════════════════ -->
+  <main class="main-content">
+
+    <!-- ─── ABA: INFORMAÇÕES GERAIS ─── -->
+    <section class="tab-panel active" id="tab-geral">
+      <div class="panel-header">
+        <h2 class="panel-title">Informações Gerais</h2>
+        <p class="panel-subtitle">Aspectos pessoais e identidade do personagem</p>
+      </div>
+
+      <!-- Dados básicos em grid -->
+      <div class="info-grid">
+        <div class="form-group span-2">
+          <label class="form-label">Nome do Personagem</label>
+          <input class="form-input" id="nome" type="text" placeholder="Nome do seu feiticeiro..." data-save="nome" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Idade</label>
+          <input class="form-input" id="idade" type="text" placeholder="Ex: 17" data-save="idade" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Altura</label>
+          <input class="form-input" id="altura" type="text" placeholder="Ex: 1,75m" data-save="altura" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Peso</label>
+          <input class="form-input" id="peso" type="text" placeholder="Ex: 70kg" data-save="peso" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Nível</label>
+          <input class="form-input" id="nivel" type="number" min="1" max="20" value="1" data-save="nivel" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Grau</label>
+          <select class="form-select" id="grau" data-save="grau">
+            <option value="IV">IV Grau (Nível 1–4)</option>
+            <option value="III">III Grau (Nível 5–7)</option>
+            <option value="II">II Grau (Nível 8–13)</option>
+            <option value="I">I Grau (Nível 14–18)</option>
+            <option value="Especial">Especial (Nível 19–20)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Aspectos pessoais -->
+      <div class="aspects-grid">
+        <div class="aspect-card">
+          <div class="aspect-icon">⬙</div>
+          <label class="form-label">Aparência</label>
+          <textarea class="form-textarea" id="aparencia" placeholder="Descreva a aparência física do personagem..." data-save="aparencia" rows="3"></textarea>
+        </div>
+        <div class="aspect-card">
+          <div class="aspect-icon">◈</div>
+          <label class="form-label">Traços de Personalidade</label>
+          <textarea class="form-textarea" id="personalidade" placeholder="Como seu personagem pensa, sente e se comporta..." data-save="personalidade" rows="3"></textarea>
+        </div>
+        <div class="aspect-card">
+          <div class="aspect-icon">✦</div>
+          <label class="form-label">Ideais</label>
+          <textarea class="form-textarea" id="ideais" placeholder="Princípios, valores e metas que guiam o personagem..." data-save="ideais" rows="3"></textarea>
+        </div>
+        <div class="aspect-card">
+          <div class="aspect-icon">⚜</div>
+          <label class="form-label">Ligações</label>
+          <textarea class="form-textarea" id="ligacoes" placeholder="Conexões, laços e apegos importantes..." data-save="ligacoes" rows="3"></textarea>
+        </div>
+        <div class="aspect-card">
+          <div class="aspect-icon">⚡</div>
+          <label class="form-label">Complicações</label>
+          <textarea class="form-textarea" id="complicacoes" placeholder="Fraquezas, hábitos ruins e pontos de fragilidade..." data-save="complicacoes" rows="3"></textarea>
+        </div>
+        <div class="aspect-card aspect-featured">
+          <div class="aspect-icon">⬟</div>
+          <label class="form-label">Domínio Inato</label>
+          <textarea class="form-textarea" id="dominio" placeholder="O espaço interior do personagem — qual lugar define sua alma?" data-save="dominio" rows="3"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── ABA: ATRIBUTOS ─── -->
+    <section class="tab-panel" id="tab-atributos">
+      <div class="panel-header">
+        <h2 class="panel-title">Atributos</h2>
+        <p class="panel-subtitle">Os seis pilares do seu personagem · Máximo padrão: 20</p>
+      </div>
+
+      <!-- Grid dos 6 atributos -->
+      <div class="attr-grid">
+        <!-- Cada bloco de atributo é gerado aqui -->
+        <div class="attr-card" data-attr="forca">
+          <div class="attr-name">Força</div>
+          <div class="attr-abbr">FOR</div>
+          <div class="attr-controls">
+            <button class="attr-btn attr-minus" data-attr="forca">−</button>
+            <input class="attr-value" id="attr-forca" type="number" min="1" max="30" value="10" data-save="attr-forca" />
+            <button class="attr-btn attr-plus" data-attr="forca">+</button>
+          </div>
+          <div class="attr-mod-display" id="mod-forca">+0</div>
+          <div class="attr-mod-label">Modificador</div>
+          <div class="attr-desc">Poder muscular e bruto</div>
+        </div>
+
+        <div class="attr-card" data-attr="destreza">
+          <div class="attr-name">Destreza</div>
+          <div class="attr-abbr">DES</div>
+          <div class="attr-controls">
+            <button class="attr-btn attr-minus" data-attr="destreza">−</button>
+            <input class="attr-value" id="attr-destreza" type="number" min="1" max="30" value="10" data-save="attr-destreza" />
+            <button class="attr-btn attr-plus" data-attr="destreza">+</button>
+          </div>
+          <div class="attr-mod-display" id="mod-destreza">+0</div>
+          <div class="attr-mod-label">Modificador</div>
+          <div class="attr-desc">Agilidade e reflexos</div>
+        </div>
+
+        <div class="attr-card" data-attr="constituicao">
+          <div class="attr-name">Constituição</div>
+          <div class="attr-abbr">CON</div>
+          <div class="attr-controls">
+            <button class="attr-btn attr-minus" data-attr="constituicao">−</button>
+            <input class="attr-value" id="attr-constituicao" type="number" min="1" max="30" value="10" data-save="attr-constituicao" />
+            <button class="attr-btn attr-plus" data-attr="constituicao">+</button>
+          </div>
+          <div class="attr-mod-display" id="mod-constituicao">+0</div>
+          <div class="attr-mod-label">Modificador</div>
+          <div class="attr-desc">Resistência e vigor</div>
+        </div>
+
+        <div class="attr-card" data-attr="inteligencia">
+          <div class="attr-name">Inteligência</div>
+          <div class="attr-abbr">INT</div>
+          <div class="attr-controls">
+            <button class="attr-btn attr-minus" data-attr="inteligencia">−</button>
+            <input class="attr-value" id="attr-inteligencia" type="number" min="1" max="30" value="10" data-save="attr-inteligencia" />
+            <button class="attr-btn attr-plus" data-attr="inteligencia">+</button>
+          </div>
+          <div class="attr-mod-display" id="mod-inteligencia">+0</div>
+          <div class="attr-mod-label">Modificador</div>
+          <div class="attr-desc">Raciocínio e intelecto</div>
+        </div>
+
+        <div class="attr-card" data-attr="sabedoria">
+          <div class="attr-name">Sabedoria</div>
+          <div class="attr-abbr">SAB</div>
+          <div class="attr-controls">
+            <button class="attr-btn attr-minus" data-attr="sabedoria">−</button>
+            <input class="attr-value" id="attr-sabedoria" type="number" min="1" max="30" value="10" data-save="attr-sabedoria" />
+            <button class="attr-btn attr-plus" data-attr="sabedoria">+</button>
+          </div>
+          <div class="attr-mod-display" id="mod-sabedoria">+0</div>
+          <div class="attr-mod-label">Modificador</div>
+          <div class="attr-desc">Conhecimento e observação</div>
+        </div>
+
+        <div class="attr-card" data-attr="presenca">
+          <div class="attr-name">Presença</div>
+          <div class="attr-abbr">PRE</div>
+          <div class="attr-controls">
+            <button class="attr-btn attr-minus" data-attr="presenca">−</button>
+            <input class="attr-value" id="attr-presenca" type="number" min="1" max="30" value="10" data-save="attr-presenca" />
+            <button class="attr-btn attr-plus" data-attr="presenca">+</button>
+          </div>
+          <div class="attr-mod-display" id="mod-presenca">+0</div>
+          <div class="attr-mod-label">Modificador</div>
+          <div class="attr-desc">Força de personalidade</div>
+        </div>
+      </div>
+
+      <!-- Valores derivados automáticos -->
+      <div class="panel-header" style="margin-top: 2rem;">
+        <h3 class="panel-title" style="font-size:1.1rem;">Valores Calculados Automaticamente</h3>
+      </div>
+      <div class="derived-grid">
+        <div class="derived-card">
+          <div class="derived-icon">🛡</div>
+          <div class="derived-label">Defesa</div>
+          <div class="derived-value" id="val-defesa">10</div>
+          <div class="derived-formula">10 + Mod.DES + Nível/2</div>
+        </div>
+        <div class="derived-card">
+          <div class="derived-icon">👁</div>
+          <div class="derived-label">Atenção</div>
+          <div class="derived-value" id="val-atencao">10</div>
+          <div class="derived-formula">10 + Bônus Percepção</div>
+        </div>
+        <div class="derived-card">
+          <div class="derived-icon">⚡</div>
+          <div class="derived-label">Iniciativa</div>
+          <div class="derived-value" id="val-iniciativa">+0</div>
+          <div class="derived-formula">Modificador de DES</div>
+        </div>
+        <div class="derived-card">
+          <div class="derived-icon">◎</div>
+          <div class="derived-label">Integridade da Alma</div>
+          <div class="derived-value" id="val-alma">0</div>
+          <div class="derived-formula">= Máx. de PV</div>
+        </div>
+        <div class="derived-card">
+          <div class="derived-icon">🏃</div>
+          <div class="derived-label">Deslocamento</div>
+          <div class="derived-value" id="val-deslocamento">9m</div>
+          <div class="derived-formula">Padrão 9 metros</div>
+        </div>
+        <div class="derived-card">
+          <div class="derived-icon">⬆</div>
+          <div class="derived-label">Bônus de Treinamento</div>
+          <div class="derived-value" id="val-treinamento">+2</div>
+          <div class="derived-formula">Baseado no Nível</div>
+        </div>
+      </div>
+
+      <!-- Bônus extra de percepção para atenção -->
+      <div class="extra-row">
+        <label class="form-label">Bônus extra em Percepção (para Atenção)</label>
+        <input class="form-input small-input" id="bonus-percepcao" type="number" value="0" data-save="bonus-percepcao" />
+      </div>
+      <div class="extra-row">
+        <label class="form-label">Bônus extra de Deslocamento (ex: origem Restringido +3m)</label>
+        <input class="form-input small-input" id="bonus-deslocamento" type="number" value="0" data-save="bonus-deslocamento" />
+      </div>
+    </section>
+
+    <!-- ─── ABA: ORIGEM ─── -->
+    <section class="tab-panel" id="tab-origem">
+      <div class="panel-header">
+        <h2 class="panel-title">Origem</h2>
+        <p class="panel-subtitle">A fonte do poder do seu personagem</p>
+      </div>
+
+      <!-- Seleção de origem em cards -->
+      <div class="origin-grid" id="origin-grid">
+
+        <div class="origin-card" data-origin="Inato">
+          <div class="origin-glyph">⬟</div>
+          <div class="origin-name">Inato</div>
+          <div class="origin-desc">Nasceu com energia amaldiçoada e uma técnica única. +2 em um atributo, +1 em outro. Talento Natural e Marca Registrada.</div>
+          <div class="origin-badges">
+            <span class="badge">+2/+1 Atributos</span>
+            <span class="badge">Talento Natural</span>
+            <span class="badge">Feitiço Extra</span>
+          </div>
+        </div>
+
+        <div class="origin-card" data-origin="Herdado">
+          <div class="origin-glyph">⚜</div>
+          <div class="origin-name">Herdado</div>
+          <div class="origin-desc">Técnica proveniente da linhagem sanguínea dos clãs. Bônus baseado no clã escolhido. Acesso a técnicas herdadas únicas.</div>
+          <div class="origin-badges">
+            <span class="badge">Bônus por Clã</span>
+            <span class="badge">Herança de Clã</span>
+          </div>
+        </div>
+
+        <div class="origin-card" data-origin="Derivado">
+          <div class="origin-glyph">◉</div>
+          <div class="origin-name">Derivado</div>
+          <div class="origin-desc">Energia derivada de fonte alternativa em momento posterior. +2/+1 atributos, Energia Antinatural e Desenvolvimento Inesperado.</div>
+          <div class="origin-badges">
+            <span class="badge">+2/+1 Atributos</span>
+            <span class="badge">Aptidão de Aura</span>
+            <span class="badge">Crescimento Único</span>
+          </div>
+        </div>
+
+        <div class="origin-card" data-origin="Restringido">
+          <div class="origin-glyph">⛧</div>
+          <div class="origin-name">Restringido</div>
+          <div class="origin-desc">Quase sem energia amaldiçoada, mas com físico extraordinário. +1 FOR/DES/CON +2 extra físicos. Deslocamento +3m. Limite de FOR/DES/CON = 30.</div>
+          <div class="origin-badges">
+            <span class="badge">+1 FOR/DES/CON</span>
+            <span class="badge">Deslocamento +3m</span>
+            <span class="badge">Limite 30</span>
+          </div>
+        </div>
+
+        <div class="origin-card" data-origin="Feto Amaldiçoado Híbrido">
+          <div class="origin-glyph">☽</div>
+          <div class="origin-name">Feto Amaldiçoado Híbrido</div>
+          <div class="origin-desc">Híbrido entre humano e maldição. +2/+1 atributos, Físico Amaldiçoado com características de anatomia únicas.</div>
+          <div class="origin-badges">
+            <span class="badge">+2/+1 Atributos</span>
+            <span class="badge">Anatomia Única</span>
+            <span class="badge">Vigor Maldito</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Seleção de Clã (somente quando Herdado) -->
+      <div class="clan-section hidden" id="clan-section">
+        <div class="panel-header" style="margin-top: 2rem;">
+          <h3 class="panel-title" style="font-size:1.1rem;">Selecionar Clã</h3>
+        </div>
+        <div class="clan-grid" id="clan-grid">
+
+          <div class="clan-card" data-clan="Gojo">
+            <div class="clan-symbol">∞</div>
+            <div class="clan-name">Clã Gojo</div>
+            <div class="clan-desc">+2 INT ou SAB, +1 no outro. Potencial Lendário: +1 PE em níveis pares, feitiços extras.</div>
+            <div class="origin-badges">
+              <span class="badge">+2 INT/SAB</span>
+              <span class="badge">Feitiços Extras</span>
+            </div>
+          </div>
+
+          <div class="clan-card" data-clan="Inumaki">
+            <div class="clan-symbol">蛇</div>
+            <div class="clan-name">Clã Inumaki</div>
+            <div class="clan-desc">+2 INT ou PRE, +1 no outro. Olhos de Cobra: comanda aliado como ação bônus.</div>
+            <div class="origin-badges">
+              <span class="badge">+2 INT/PRE</span>
+              <span class="badge">Comando Aliado</span>
+            </div>
+          </div>
+
+          <div class="clan-card" data-clan="Kamo">
+            <div class="clan-symbol">血</div>
+            <div class="clan-name">Clã Kamo</div>
+            <div class="clan-desc">+2 CON ou SAB, +1 no outro. Valor do Sangue: +1 PV máx por nível adicional.</div>
+            <div class="origin-badges">
+              <span class="badge">+2 CON/SAB</span>
+              <span class="badge">+1 PV/nível</span>
+            </div>
+          </div>
+
+          <div class="clan-card" data-clan="Zenin">
+            <div class="clan-symbol">影</div>
+            <div class="clan-name">Clã Zenin</div>
+            <div class="clan-desc">+2 em qualquer atributo, +1 em outro. Foco no Poder: Feitiço Focado com bônus de dano/cura/alcance.</div>
+            <div class="origin-badges">
+              <span class="badge">+2/+1 Quaisquer</span>
+              <span class="badge">Feitiço Focado</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Exibição da origem selecionada -->
+      <div class="origin-selected-display hidden" id="origin-selected-display">
+        <div class="selected-title">Origem Selecionada</div>
+        <div class="selected-info" id="origin-selected-info">—</div>
+        <div class="selected-clan hidden" id="selected-clan-info">
+          <div class="selected-title" style="margin-top:1rem;">Clã</div>
+          <div class="selected-info" id="clan-selected-info">—</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── ABA: ESPECIALIZAÇÃO ─── -->
+    <section class="tab-panel" id="tab-especializacao">
+      <div class="panel-header">
+        <h2 class="panel-title">Especialização</h2>
+        <p class="panel-subtitle">O caminho de poder do seu personagem</p>
+      </div>
+
+      <div class="spec-grid" id="spec-grid">
+
+        <div class="spec-card" data-spec="Lutador">
+          <div class="spec-glyph">✊</div>
+          <div class="spec-name">Lutador</div>
+          <div class="spec-pv-pe">PV: 12+CON · PE: 4/nível</div>
+          <div class="spec-desc">Combate físico e marcial. Resistente, móvel e potente. Manobras de combo via Empolgação.</div>
+          <div class="spec-dado">Dado de Vida: d10</div>
+        </div>
+
+        <div class="spec-card" data-spec="Especialista em Combate">
+          <div class="spec-glyph">⚔</div>
+          <div class="spec-name">Especialista em Combate</div>
+          <div class="spec-pv-pe">PV: 12+CON · PE: 4/nível</div>
+          <div class="spec-desc">Combate como arte e ciência. Versatilidade, estratégia e letalidade com estilos únicos.</div>
+          <div class="spec-dado">Dado de Vida: d10</div>
+        </div>
+
+        <div class="spec-card" data-spec="Especialista em Técnica">
+          <div class="spec-glyph">◉</div>
+          <div class="spec-name">Especialista em Técnica</div>
+          <div class="spec-pv-pe">PV: 10+CON · PE: 6+Mod/nível</div>
+          <div class="spec-desc">Domínio supremo da energia amaldiçoada. Perfeito para quem quer focar na técnica.</div>
+          <div class="spec-dado">Dado de Vida: d8</div>
+        </div>
+
+        <div class="spec-card" data-spec="Controlador">
+          <div class="spec-glyph">⬡</div>
+          <div class="spec-name">Controlador</div>
+          <div class="spec-pv-pe">PV: 10+CON · PE: 5+Mod/nível</div>
+          <div class="spec-desc">Cria marionetes ou domina Shikigamis. Controla o campo com invocações superiores.</div>
+          <div class="spec-dado">Dado de Vida: d8</div>
+        </div>
+
+        <div class="spec-card" data-spec="Suporte">
+          <div class="spec-glyph">✦</div>
+          <div class="spec-name">Suporte</div>
+          <div class="spec-pv-pe">PV: 10+CON · PE: 5+Mod/nível</div>
+          <div class="spec-desc">Apoia aliados, cura e garante a integridade da equipe. Grande potencial de cura.</div>
+          <div class="spec-dado">Dado de Vida: d8</div>
+        </div>
+
+        <div class="spec-card" data-spec="Restringido">
+          <div class="spec-glyph">⛧</div>
+          <div class="spec-name">Restringido</div>
+          <div class="spec-pv-pe">PV: 16+CON · PE: — (Estamina)</div>
+          <div class="spec-desc">Sem energia amaldiçoada, físico anormal. Exclusivo para origem Restringido. Técnicas marciais elevadas.</div>
+          <div class="spec-dado">Dado de Vida: d12</div>
+        </div>
+
+      </div>
+
+      <!-- Informações da especialização selecionada -->
+      <div class="spec-info-box hidden" id="spec-info-box">
+        <div class="spec-info-header">
+          <div class="spec-info-icon" id="spec-info-icon">✊</div>
+          <div>
+            <div class="spec-info-name" id="spec-info-name">—</div>
+            <div class="spec-info-stats" id="spec-info-stats">—</div>
+          </div>
+        </div>
+        <div class="spec-info-details" id="spec-info-details">—</div>
+      </div>
+
+      <!-- Modificador de atributo para PE (Esp.Técnica, Controlador, Suporte) -->
+      <div class="extra-row" id="mod-pe-row" style="display:none;">
+        <label class="form-label">Modificador de Atributo Chave (somado ao PE inicial)</label>
+        <input class="form-input small-input" id="mod-atributo-pe" type="number" value="0" data-save="mod-atributo-pe" />
+      </div>
+    </section>
+
+    <!-- ─── ABA: TÉCNICAS E FEITIÇOS ─── -->
+    <section class="tab-panel" id="tab-tecnicas">
+      <div class="panel-header">
+        <h2 class="panel-title">Técnicas e Feitiços</h2>
+        <p class="panel-subtitle">Gerencie os poderes do seu personagem</p>
+      </div>
+
+      <!-- Nome da técnica inata -->
+      <div class="form-group">
+        <label class="form-label">Nome da Técnica Inata / Estilo</label>
+        <input class="form-input" id="tecnica-nome" type="text" placeholder="Ex: Proporções, Manipulação de Sangue..." data-save="tecnica-nome" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Funcionamento Básico da Técnica</label>
+        <textarea class="form-textarea" id="tecnica-desc" placeholder="Descreva como a técnica funciona, seus efeitos passivos e o core do poder..." data-save="tecnica-desc" rows="3"></textarea>
+      </div>
+
+      <!-- Botão adicionar feitiço -->
+      <div class="section-action-row">
+        <h3 class="section-subtitle">Feitiços</h3>
+        <button class="btn-add" id="btn-add-feitico">+ Novo Feitiço</button>
+      </div>
+
+      <!-- Lista de feitiços -->
+      <div id="feiticos-list" class="item-list">
+        <!-- Feitiços gerados dinamicamente pelo JS -->
+      </div>
+
+      <!-- Formulário de novo feitiço (hidden por padrão) -->
+      <div class="item-form hidden" id="feitico-form">
+        <h4 class="item-form-title">Novo Feitiço</h4>
+        <div class="item-form-grid">
+          <div class="form-group span-2">
+            <label class="form-label">Nome do Feitiço</label>
+            <input class="form-input" id="f-nome" type="text" placeholder="Nome do feitiço..." />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Custo de PE</label>
+            <input class="form-input" id="f-custo" type="number" min="0" value="1" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Alcance</label>
+            <input class="form-input" id="f-alcance" type="text" placeholder="Ex: 9m, Toque, Si mesmo..." />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Dano / Cura</label>
+            <input class="form-input" id="f-dano" type="text" placeholder="Ex: 2d8+Mod, 1d6 cura..." />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Tipo</label>
+            <select class="form-select" id="f-tipo">
+              <option>Dano</option>
+              <option>Auxiliar</option>
+              <option>Cura</option>
+              <option>Especial</option>
+              <option>Passivo</option>
+            </select>
+          </div>
+          <div class="form-group span-2">
+            <label class="form-label">Descrição</label>
+            <textarea class="form-textarea" id="f-desc" placeholder="Descreva o efeito do feitiço..." rows="2"></textarea>
+          </div>
+          <div class="form-group span-2">
+            <label class="form-label">Observações</label>
+            <input class="form-input" id="f-obs" type="text" placeholder="Notas adicionais, componentes, limitações..." />
+          </div>
+        </div>
+        <div class="item-form-actions">
+          <button class="btn-confirm" id="btn-confirm-feitico">Adicionar Feitiço</button>
+          <button class="btn-cancel" id="btn-cancel-feitico">Cancelar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── ABA: COMBATE ─── -->
+    <section class="tab-panel" id="tab-combate">
+      <div class="panel-header">
+        <h2 class="panel-title">Combate</h2>
+        <p class="panel-subtitle">Pontos de Vida, Energia e estado em batalha</p>
+      </div>
+
+      <!-- Barras de recurso -->
+      <div class="resource-section">
+
+        <!-- PV -->
+        <div class="resource-card pv-card">
+          <div class="resource-header">
+            <span class="resource-label">Pontos de Vida</span>
+            <span class="resource-tag">PV</span>
+          </div>
+          <div class="resource-bar-wrap">
+            <div class="resource-bar" id="pv-bar">
+              <div class="resource-fill pv-fill" id="pv-fill" style="width:100%"></div>
+            </div>
+          </div>
+          <div class="resource-controls">
+            <button class="res-btn res-minus" data-res="pv">−</button>
+            <div class="resource-values">
+              <span class="res-current" id="pv-current">0</span>
+              <span class="res-sep">/</span>
+              <span class="res-max" id="pv-max">0</span>
+            </div>
+            <button class="res-btn res-plus" data-res="pv">+</button>
+          </div>
+          <div class="resource-note">Máx: <span id="pv-max-note">calculado pela especialização</span></div>
+        </div>
+
+        <!-- PE (Energia Amaldiçoada) -->
+        <div class="resource-card pe-card">
+          <div class="resource-header">
+            <span class="resource-label">Energia Amaldiçoada</span>
+            <span class="resource-tag">PE</span>
+          </div>
+          <div class="resource-bar-wrap">
+            <div class="resource-bar" id="pe-bar">
+              <div class="resource-fill pe-fill" id="pe-fill" style="width:100%"></div>
+            </div>
+          </div>
+          <div class="resource-controls">
+            <button class="res-btn res-minus" data-res="pe">−</button>
+            <div class="resource-values">
+              <span class="res-current" id="pe-current">0</span>
+              <span class="res-sep">/</span>
+              <span class="res-max" id="pe-max">0</span>
+            </div>
+            <button class="res-btn res-plus" data-res="pe">+</button>
+          </div>
+          <div class="resource-note">Máx: <span id="pe-max-note">calculado pela especialização</span></div>
+        </div>
+
+        <!-- Integridade da Alma -->
+        <div class="resource-card alma-card">
+          <div class="resource-header">
+            <span class="resource-label">Integridade da Alma</span>
+            <span class="resource-tag">IA</span>
+          </div>
+          <div class="resource-bar-wrap">
+            <div class="resource-bar" id="alma-bar">
+              <div class="resource-fill alma-fill" id="alma-fill" style="width:100%"></div>
+            </div>
+          </div>
+          <div class="resource-controls">
+            <button class="res-btn res-minus" data-res="alma">−</button>
+            <div class="resource-values">
+              <span class="res-current" id="alma-current">0</span>
+              <span class="res-sep">/</span>
+              <span class="res-max" id="alma-max">0</span>
+            </div>
+            <button class="res-btn res-plus" data-res="alma">+</button>
+          </div>
+          <div class="resource-note">Igual ao máximo de PV</div>
+        </div>
+
+      </div>
+
+      <!-- Valores de combate resumidos -->
+      <div class="combat-stats-grid">
+        <div class="cs-card"><div class="cs-label">DEF</div><div class="cs-value" id="cs-defesa">10</div></div>
+        <div class="cs-card"><div class="cs-label">Iniciativa</div><div class="cs-value" id="cs-iniciativa">+0</div></div>
+        <div class="cs-card"><div class="cs-label">Atenção</div><div class="cs-value" id="cs-atencao">10</div></div>
+        <div class="cs-card"><div class="cs-label">Deslocamento</div><div class="cs-value" id="cs-deslocamento">9m</div></div>
+        <div class="cs-card"><div class="cs-label">Bôn. Treinamento</div><div class="cs-value" id="cs-treinamento">+2</div></div>
+        <div class="cs-card"><div class="cs-label">Dados de Vida</div><div class="cs-value" id="cs-dv">1d10</div></div>
+      </div>
+
+      <!-- Condições de status -->
+      <div class="section-action-row">
+        <h3 class="section-subtitle">Condições Ativas</h3>
+      </div>
+      <div class="conditions-grid" id="conditions-grid">
+        <!-- Gerado pelo JS -->
+      </div>
+    </section>
+
+    <!-- ─── ABA: INVENTÁRIO ─── -->
+    <section class="tab-panel" id="tab-inventario">
+      <div class="panel-header">
+        <h2 class="panel-title">Inventário</h2>
+        <p class="panel-subtitle">Equipamentos, ferramentas e itens carregados</p>
+      </div>
+
+      <div class="section-action-row">
+        <h3 class="section-subtitle">Itens</h3>
+        <button class="btn-add" id="btn-add-item">+ Novo Item</button>
+      </div>
+
+      <!-- Lista de itens -->
+      <div id="itens-list" class="item-list">
+        <!-- Itens gerados dinamicamente -->
+      </div>
+
+      <!-- Formulário de novo item -->
+      <div class="item-form hidden" id="item-form">
+        <h4 class="item-form-title">Novo Item</h4>
+        <div class="item-form-grid">
+          <div class="form-group span-2">
+            <label class="form-label">Nome do Item</label>
+            <input class="form-input" id="i-nome" type="text" placeholder="Nome do item..." />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Categoria</label>
+            <select class="form-select" id="i-categoria">
+              <option>Arma</option>
+              <option>Uniforme / Armadura</option>
+              <option>Escudo</option>
+              <option>Item Especial</option>
+              <option>Ferramenta Amaldiçoada</option>
+              <option>Kit de Ferramentas</option>
+              <option>Consumível</option>
+              <option>Outro</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Quantidade</label>
+            <input class="form-input" id="i-qtd" type="number" min="1" value="1" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Peso (kg)</label>
+            <input class="form-input" id="i-peso" type="number" min="0" step="0.1" value="0" />
+          </div>
+          <div class="form-group span-2">
+            <label class="form-label">Descrição</label>
+            <textarea class="form-textarea" id="i-desc" placeholder="Efeitos, propriedades e detalhes do item..." rows="2"></textarea>
+          </div>
+        </div>
+        <div class="item-form-actions">
+          <button class="btn-confirm" id="btn-confirm-item">Adicionar Item</button>
+          <button class="btn-cancel" id="btn-cancel-item">Cancelar</button>
+        </div>
+      </div>
+
+      <!-- Peso total -->
+      <div class="weight-display">
+        <span class="weight-label">Peso Total Carregado:</span>
+        <span class="weight-value" id="total-weight">0 kg</span>
+      </div>
+    </section>
+
+    <!-- ─── ABA: ANOTAÇÕES ─── -->
+    <section class="tab-panel" id="tab-anotacoes">
+      <div class="panel-header">
+        <h2 class="panel-title">Anotações</h2>
+        <p class="panel-subtitle">Notas livres, missões e informações da campanha</p>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Anotações da Campanha</label>
+        <textarea class="form-textarea" id="anotacoes-campanha" data-save="anotacoes-campanha"
+          placeholder="Eventos importantes, locais visitados, NPCs encontrados..."
+          rows="8" style="font-family: 'Crimson Pro', serif; font-size: 1rem;"></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Objetivos e Missões</label>
+        <textarea class="form-textarea" id="anotacoes-missoes" data-save="anotacoes-missoes"
+          placeholder="Missões ativas, metas pessoais, objetivos em andamento..."
+          rows="5"></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Notas de Combate / Táticas</label>
+        <textarea class="form-textarea" id="anotacoes-combate" data-save="anotacoes-combate"
+          placeholder="Estratégias, combos favoritos, fraquezas de inimigos..."
+          rows="5"></textarea>
+      </div>
+    </section>
+
+    <!-- ─── ABA: STATUS ─── -->
+    <section class="tab-panel" id="tab-status">
+      <div class="panel-header">
+        <h2 class="panel-title">Status</h2>
+        <p class="panel-subtitle">Visão geral completa do personagem</p>
+      </div>
+
+      <!-- Resumo completo do personagem -->
+      <div class="status-overview">
+
+        <div class="status-block">
+          <div class="status-block-title">⬟ Identidade</div>
+          <div class="status-row"><span>Nome</span><span id="st-nome">—</span></div>
+          <div class="status-row"><span>Nível</span><span id="st-nivel">1</span></div>
+          <div class="status-row"><span>Grau</span><span id="st-grau">IV</span></div>
+          <div class="status-row"><span>Origem</span><span id="st-origem">—</span></div>
+          <div class="status-row"><span>Especialização</span><span id="st-spec">—</span></div>
+        </div>
+
+        <div class="status-block">
+          <div class="status-block-title">⬡ Atributos</div>
+          <div class="status-row"><span>Força</span><span id="st-forca">10 (+0)</span></div>
+          <div class="status-row"><span>Destreza</span><span id="st-destreza">10 (+0)</span></div>
+          <div class="status-row"><span>Constituição</span><span id="st-constituicao">10 (+0)</span></div>
+          <div class="status-row"><span>Inteligência</span><span id="st-inteligencia">10 (+0)</span></div>
+          <div class="status-row"><span>Sabedoria</span><span id="st-sabedoria">10 (+0)</span></div>
+          <div class="status-row"><span>Presença</span><span id="st-presenca">10 (+0)</span></div>
+        </div>
+
+        <div class="status-block">
+          <div class="status-block-title">⚔ Combate</div>
+          <div class="status-row"><span>PV Máx.</span><span id="st-pv">0</span></div>
+          <div class="status-row"><span>PE Máx.</span><span id="st-pe">0</span></div>
+          <div class="status-row"><span>Defesa</span><span id="st-def">10</span></div>
+          <div class="status-row"><span>Iniciativa</span><span id="st-init">+0</span></div>
+          <div class="status-row"><span>Deslocamento</span><span id="st-desl">9m</span></div>
+          <div class="status-row"><span>Int. da Alma</span><span id="st-alma">0</span></div>
+        </div>
+
+        <div class="status-block">
+          <div class="status-block-title">◉ Técnica</div>
+          <div class="status-row"><span>Técnica Inata</span><span id="st-tecnica">—</span></div>
+          <div class="status-row"><span>Feitiços</span><span id="st-feiticos">0</span></div>
+          <div class="status-row"><span>Itens</span><span id="st-itens">0</span></div>
+          <div class="status-row"><span>Bôn. Treino</span><span id="st-treino">+2</span></div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast de notificação -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
